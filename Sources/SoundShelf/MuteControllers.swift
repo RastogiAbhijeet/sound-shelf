@@ -6,6 +6,8 @@ import CoreAudio
 final class ShelfMuteController: ObservableObject {
     @Published private(set) var isMuted = false
     @Published private(set) var isBusy = false
+    var menuTitle: String { isMuted ? "Restore SoundShelf" : "Silence SoundShelf" }
+    var canToggleFromMenu: Bool { !isBusy && model.busySourceIDs.isEmpty && (isMuted || !model.sources.isEmpty) }
     private let model: MediaModel
     private let setMuted: (MediaSource, Bool, @escaping (Bool) -> Void) -> Void
     private var restore: [String: MediaSource] = [:]
@@ -171,6 +173,7 @@ struct CoreAudioMuteHardware: MacMuteHardware {
 final class MacMuteController: ObservableObject {
     @Published private(set) var isMuted = false
     @Published var error: String?
+    var menuTitle: String { isMuted ? "Restore Mac Sound" : "Silence Mac" }
     private let hardware: MacMuteHardware
     private var restore: [MacMuteProperty: Float32] = [:]
     private var timer: Timer?
