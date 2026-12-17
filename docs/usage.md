@@ -2,7 +2,9 @@
 
 [README](../README.md) · [Setup](setup.md) · [Compatibility](compatibility.md)
 
-A native macOS menu bar app for media that is **playing, paused, or loaded and ready**. Uses independent **Sound** and **Mic** lists in a 680 px panel with an opaque, appearance-aware panel and **03 · Wave ring** menu bar logo, with **play/pause** where supported and **silence/restore** beside sound sources. Click a source’s name to bring its app or exact browser tab forward. Rows stay in place when you pause. Right-click the menu bar icon or panel for Setup, Restart SoundShelf, and Quit. Hover over the icon for a hint.
+A native macOS menu bar app for media that is **playing, paused, or loaded and ready**. The panel shows **Sound** with **play/pause** where supported and **silence/restore** beside each source. Click **Show Mic** to open the separate **Mic** list. Builds made with the macOS 26 SDK or later use Liquid Glass for the microphone mute and restore button on macOS 26 and later.
+
+Click a source’s name to bring its app or exact browser tab forward. Rows stay in place when you pause. Right-click the menu bar icon or panel for Setup, Restart SoundShelf, and Quit. Hover over the icon for a hint.
 
 ## Run
 
@@ -14,6 +16,12 @@ open dist/SoundShelf.app
 ```
 
 Click the wave ring in the menu bar. The app has no Dock icon. Right-click the menu bar icon or inside the panel for settings, **Restart SoundShelf**, or Quit. Restart restores master mutes owned by the current session before launching a fresh app instance; a restore/launch failure keeps the app running and shows an error. You can move `dist/SoundShelf.app` to Applications after building. The bundle includes the browser companion and setup scripts under `Contents/Resources`.
+
+## Appearance
+
+Right-click the SoundShelf menu bar icon or the panel and choose **Theme…**. Under **Light**, choose **Glacier**, **Porcelain**, **Sea Glass**, or **Rose Quartz**. Under **Dark**, choose **Black Glass**, **Ember**, **Aurora**, or **Deep Ocean**. Select **System** to follow macOS. The panel remembers your choice across launches. Click **Done** to return to the shelf.
+
+**Panel Opacity** adjusts the theme tint over the frosted backdrop. **Glass Transparency** controls how much of the desktop and other windows show through the entire backdrop. At 100% transparency, the backdrop is clear and the text and controls stay visible. Both settings apply across themes and are saved across launches. **Reset** restores the default for each slider. Reduce Transparency and Increase Contrast take precedence and use solid panels.
 
 ## Connect browser tabs
 
@@ -77,6 +85,8 @@ production call in this development session. Check it against your call before
 relying on it. [Feasibility and manual verification](microphone-feasibility.md)
 records the exact adapter contract and limits.
 
+The **Mic** section starts hidden. Click **Show Mic** in the shelf or the right-click menu to reveal it. SoundShelf remembers your choice. Showing or hiding the section leaves microphone state unchanged.
+
 The Mic footer has **Mute Microphones / Unmute Microphones**, limited to supported
 sources with a verified state. It skips unknown and already-muted sources. Restore
 only re-enables sources muted by that button, and never targets a replacement page
@@ -106,7 +116,7 @@ permissions are required. Call sound rows have speaker mute without play/pause.
 
 ## Silence sound output
 
-The Sound column footer has two independent controls: **Silence Mac** (Apple logo) silences connected Mac audio outputs using Core Audio, and **Silence SoundShelf** (wave ring) silences all listed players. Click again to restore the previous state. Neither pauses playback. Already muted players and outputs stay muted. Newly discovered players and outputs are included while their master mute is active.
+Right-click the SoundShelf menu bar icon or the panel to access **Silence Mac** and **Silence SoundShelf**. **Silence Mac** silences connected Mac audio outputs using Core Audio. **Silence SoundShelf** silences all listed players. Choose the corresponding **Restore** action to restore the previous state. Already muted players and outputs stay muted. Newly discovered players and outputs are included while their master mute is active.
 
 SoundShelf master unmute restores only tabs/apps it muted, without clearing individual media-element mutes. Reload the updated browser companion in each connected profile for this behavior. Individual row mute is disabled while SoundShelf master mute is active; play/pause and opening players remain available.
 

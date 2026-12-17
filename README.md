@@ -27,7 +27,7 @@ sh scripts/build-app.sh
 open dist/SoundShelf.app
 ```
 
-Look for the wave ring in the menu bar; there is no Dock icon. Right-click it for setup, restart, and quit. Running Spotify and Music connect through macOS Automation permission. Browser tabs need the additional [browser setup steps](docs/setup.md#connect-a-browser).
+Look for the wave ring in the menu bar. Click it for playback controls and **Show Mic**. Right-click it for themes, sound mute actions, setup, restart, and quit. Running Spotify and Music connect through macOS Automation permission. Browser tabs need the additional [browser setup steps](docs/setup.md#connect-a-browser).
 
 **[Full setup guide](docs/setup.md)** · **[Usage and limitations](docs/usage.md)** · **[macOS and browser compatibility](docs/compatibility.md)**
 
