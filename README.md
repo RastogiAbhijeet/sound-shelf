@@ -2,14 +2,14 @@
 
 **Your Mac’s media and call controls, together in the menu bar.**
 
-SoundShelf is a native macOS app with separate **Sound** and **Mic** lists. See media that is playing, paused, or loaded and ready; control supported players; and jump straight to an app or browser tab.
+SoundShelf is a native macOS menu bar app for playback, volume, and supported call controls. See what’s playing or paused, adjust individual sources, and click a source to jump straight to its app or browser tab.
 
 ## What it does
 
 - Play/pause, silence/restore, and adjust volume for supported browser media, Spotify, and Music.
 - Keep paused players visible, with separate entries for browser tabs and profiles.
-- Silence Mac outputs or all SoundShelf players, then restore the states owned by that session.
-- Show call sources separately. Google Meet microphone control is conditional on verified English call controls; Discord and native call apps currently provide discovery only.
+- Silence Mac outputs or all SoundShelf players from the right-click menu, then restore the states owned by that session.
+- Reveal call sources with **Show Mic**. Google Meet microphone control requires verified English call controls. Discord and native call apps currently provide discovery only.
 - Run locally without an account, network service, or third-party runtime packages.
 
 This is an early, source-built app. It uses ad hoc signing and is not a notarized release. It is not a universal per-app audio mixer. Microphone state describes the application’s setting, not proof of hardware capture or transmission. Restore master sound mutes before quitting; ownership is held in memory for the current session.
@@ -27,9 +27,20 @@ sh scripts/build-app.sh
 open dist/SoundShelf.app
 ```
 
-Look for the wave ring in the menu bar. Click it for playback controls and **Show Mic**. Right-click it for themes, sound mute actions, setup, restart, and quit. Running Spotify and Music connect through macOS Automation permission. Browser tabs need the additional [browser setup steps](docs/setup.md#connect-a-browser).
+Click the wave ring in the menu bar to open SoundShelf. The **Mic** section starts hidden, and SoundShelf remembers whether you show it. Right-click the icon or the panel for **Theme…**, **Silence SoundShelf**, **Silence Mac**, setup, restart, and quit.
+
+Running Spotify and Music connect through macOS Automation permission. Browser tabs need the additional [browser setup steps](docs/setup.md#connect-a-browser).
 
 **[Full setup guide](docs/setup.md)** · **[Usage and limitations](docs/usage.md)** · **[macOS and browser compatibility](docs/compatibility.md)**
+
+## Themes and transparency
+
+Open **Theme…** from the right-click menu to choose from four light themes, four dark themes, or **System** to follow macOS.
+
+- **Panel Opacity** controls the strength of the theme tint.
+- **Glass Transparency** controls how much of the desktop or windows behind SoundShelf shows through. At 100%, the backdrop is clear and the controls remain visible.
+
+SoundShelf remembers your theme and slider settings. Each slider has its own **Reset**. [Appearance guide](docs/usage.md#appearance)
 
 ## Set it up with your agent
 
